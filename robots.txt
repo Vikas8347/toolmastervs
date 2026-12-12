@@ -1,0 +1,15 @@
+# ToolMasterVS Robots Policy — SEO & Google AdSense Optimized
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+Disallow: /*?download=
+Disallow: /toolmastervs-site.zip
+
+User-agent: *
+Allow: /
+Disallow: /*?download=
+Disallow: /toolmastervs-site.zip
+
+Sitemap: https://www.toolmastervs.co.in/sitemap.xml
