@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Disallow: /*?m=1
+Disallow: /*?m=0
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Yandex
+Allow: /
+Disallow: /*?m=1
+Disallow: /*?m=0
+
+Sitemap: https://www.toolmastervs.co.in/sitemap.xml
