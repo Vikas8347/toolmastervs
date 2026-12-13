@@ -1,0 +1,76 @@
+# ToolMasterVS Robots Policy — Full SEO, GEO (AI Search) & Google AdSense Optimized
+# Sitemap: https://www.toolmastervs.co.in/sitemap.xml
+# LLMs Index: https://www.toolmastervs.co.in/llms.txt
+
+# Google Search & AdSense Crawlers
+User-agent: Googlebot
+Allow: /
+Disallow: /*?download=
+Disallow: /toolmastervs-site.zip
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+
+# Bing & DuckDuckGo
+User-agent: Bingbot
+Allow: /
+Disallow: /*?download=
+Disallow: /toolmastervs-site.zip
+
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /*?download=
+Disallow: /toolmastervs-site.zip
+
+# GEO / Generative AI Search Crawlers (ChatGPT Search, Perplexity, Claude, Gemini, Apple)
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /*?download=
+Disallow: /toolmastervs-site.zip
+
+User-agent: GPTBot
+Allow: /
+Disallow: /*?download=
+Disallow: /toolmastervs-site.zip
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /*?download=
+Disallow: /toolmastervs-site.zip
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /*?download=
+Disallow: /toolmastervs-site.zip
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+# Default Policy
+User-agent: *
+Allow: /
+Disallow: /*?download=
+Disallow: /toolmastervs-site.zip
+
+Sitemap: https://www.toolmastervs.co.in/sitemap.xml
