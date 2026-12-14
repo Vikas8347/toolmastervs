@@ -1,5 +1,0 @@
-# ToolMasterVS Google AdSense Authorized Digital Sellers (ads.txt)
-# After Google AdSense approves your site, replace pub-0000000000000000 below
-# with your real Publisher ID from AdSense -> Account -> Account information
-# and remove the leading # character on the next line:
-# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
