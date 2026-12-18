@@ -1,12 +1,15 @@
-# ToolMasterVS Robots Policy — Full SEO, GEO (AI Search) & Google AdSense Optimized
+# ToolMasterVS Robots Policy — Full SEO, GEO (AI Search), ARD & Google AdSense Optimized
 # Sitemap: https://www.toolmastervs.co.in/sitemap.xml
 # LLMs Index: https://www.toolmastervs.co.in/llms.txt
+# ARD Manifest: https://www.toolmastervs.co.in/.well-known/ard.json
 
 # Google Search & AdSense Crawlers
 User-agent: Googlebot
 Allow: /
 Disallow: /*?download=
 Disallow: /toolmastervs-site.zip
+Disallow: /ToolMasterVS.zip
+Disallow: /ToolMasterVS.html
 
 User-agent: Googlebot-Image
 Allow: /
@@ -22,22 +25,30 @@ User-agent: Bingbot
 Allow: /
 Disallow: /*?download=
 Disallow: /toolmastervs-site.zip
+Disallow: /ToolMasterVS.zip
+Disallow: /ToolMasterVS.html
 
 User-agent: DuckDuckBot
 Allow: /
 Disallow: /*?download=
 Disallow: /toolmastervs-site.zip
+Disallow: /ToolMasterVS.zip
+Disallow: /ToolMasterVS.html
 
 # GEO / Generative AI Search Crawlers (ChatGPT Search, Perplexity, Claude, Gemini, Apple)
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /*?download=
 Disallow: /toolmastervs-site.zip
+Disallow: /ToolMasterVS.zip
+Disallow: /ToolMasterVS.html
 
 User-agent: GPTBot
 Allow: /
 Disallow: /*?download=
 Disallow: /toolmastervs-site.zip
+Disallow: /ToolMasterVS.zip
+Disallow: /ToolMasterVS.html
 
 User-agent: ChatGPT-User
 Allow: /
@@ -46,11 +57,15 @@ User-agent: PerplexityBot
 Allow: /
 Disallow: /*?download=
 Disallow: /toolmastervs-site.zip
+Disallow: /ToolMasterVS.zip
+Disallow: /ToolMasterVS.html
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /*?download=
 Disallow: /toolmastervs-site.zip
+Disallow: /ToolMasterVS.zip
+Disallow: /ToolMasterVS.html
 
 User-agent: Claude-Web
 Allow: /
@@ -72,5 +87,8 @@ User-agent: *
 Allow: /
 Disallow: /*?download=
 Disallow: /toolmastervs-site.zip
+Disallow: /ToolMasterVS.zip
+Disallow: /ToolMasterVS.html
 
 Sitemap: https://www.toolmastervs.co.in/sitemap.xml
+Agentmap: https://www.toolmastervs.co.in/.well-known/ard.json
