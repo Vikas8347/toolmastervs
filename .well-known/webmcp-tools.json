@@ -1,0 +1,93 @@
+{
+  "name": "ToolMasterVS WebMCP Toolkit",
+  "version": "2.0.0",
+  "homepage": "https://www.toolmastervs.co.in/",
+  "description": "Client-side WebMCP tools and declarative forms exposing 1,043 free, privacy-first browser utilities across 20 categories on ToolMasterVS.",
+  "privacy": "100% client-side execution; zero server uploads; zero registration required.",
+  "tools": [
+    {
+      "name": "search_toolmastervs_tools",
+      "description": "Search across all 1,043 free online tools on ToolMasterVS by keyword, task, or category.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search keyword or task (e.g. pdf compressor, ai humanizer, gst calculator, json formatter)."
+          },
+          "category": {
+            "type": "string",
+            "description": "Optional category ID filter (ai, pdf, image, text, calculator, tax, crypto, payment, seo, social, dev, design, security, unit, datetime, math, construction, health, education, lifestyle)."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Maximum number of matching tools to return (default 10)."
+          }
+        },
+        "required": ["query"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_toolmastervs_categories",
+      "description": "List all 20 specialized tool categories on ToolMasterVS with exact tool counts and canonical URLs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "open_toolmastervs_tool",
+      "description": "Navigate the active browser tab directly to a specific ToolMasterVS utility by toolId.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "toolId": {
+            "type": "string",
+            "description": "Tool slug ID (e.g. ai-humanizer, pdf-compressor, background-remover, gst-calculator, json-formatter)."
+          }
+        },
+        "required": ["toolId"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "run_toolmastervs_tool",
+      "description": "Execute a deterministic client-side ToolMasterVS utility (text, math, finance, tax, SEO, or developer tool) locally in the browser and return its structured output.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "toolId": {
+            "type": "string",
+            "description": "Tool slug ID to execute (e.g. word-counter, json-formatter, gst-calculator, text-to-slug, password-generator)."
+          },
+          "inputs": {
+            "type": "object",
+            "description": "Key-value map of input field keys and values for the selected tool."
+          }
+        },
+        "required": ["toolId"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "toggle_toolmastervs_theme",
+      "description": "Switch the ToolMasterVS interface color theme between light and dark mode.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "theme": {
+            "type": "string",
+            "enum": ["light", "dark"],
+            "description": "Target UI color theme."
+          }
+        },
+        "required": ["theme"],
+        "additionalProperties": false
+      }
+    }
+  ]
+}
