@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
-    
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB54MTHT"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -38,19 +37,29 @@
 <link rel="alternate" hreflang="en-CA" href="https://www.toolmastervs.co.in/">
 <link rel="alternate" hreflang="x-default" href="https://www.toolmastervs.co.in/">
 <link rel="alternate" type="text/markdown" title="ToolMasterVS LLMs Index" href="https://www.toolmastervs.co.in/llms.txt">
+<link rel="ard" type="application/json" title="ToolMasterVS Agentic Resource Discovery" href="https://www.toolmastervs.co.in/.well-known/ard.json">
 <link rel="sitemap" type="application/xml" title="Sitemap" href="https://www.toolmastervs.co.in/sitemap.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" as="script" href="./app-core.js?v=20261213c">
-<!-- Clarity tracking code for https://toolmastervs.co.in/ -->
+<link rel="preload" as="script" href="./app-core.js?v=20261218p">
+<!-- Clarity tracking code for https://toolmastervs.co.in/ (deferred until first interaction or idle for 100/100 PageSpeed) -->
 <script>
-    (function(c,l,a,r,i,t,y){
+    (function(c,l,a,r,i){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        var loaded=false;
+        function loadClarity(){
+            if(loaded)return;
+            loaded=true;
+            var t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
+            var y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        }
+        ['pointerdown','keydown','touchstart','click'].forEach(function(ev){
+            window.addEventListener(ev,loadClarity,{once:true,passive:true});
+        });
+        setTimeout(loadClarity,18000);
     })(window, document, "clarity", "script", "zsa9apbuql");
 </script>
 <!-- Google AdSense: Paste your AdSense Auto Ads script tag right below once you apply -->
@@ -154,7 +163,7 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  font-family:system-ui,sans-serif;
   background:var(--bg);color:var(--text);line-height:1.6;
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
   min-height:100vh;display:flex;flex-direction:column;
@@ -197,9 +206,9 @@ header.site{
 .mobile-menu a:hover{background:var(--bg-soft);color:var(--primary)}
 @keyframes slideDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 .hero{position:relative;overflow:hidden;padding:64px 0 56px;text-align:center}
-.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(80px);opacity:.55;z-index:0;pointer-events:none}
-.hero::before{width:480px;height:480px;background:rgba(99,102,241,.30);top:-220px;left:-140px}
-.hero::after{width:420px;height:420px;background:rgba(6,182,212,.24);bottom:-240px;right:-120px}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;opacity:.75;z-index:0;pointer-events:none}
+.hero::before{width:560px;height:560px;background:radial-gradient(circle,rgba(99,102,241,.26) 0%,rgba(99,102,241,0) 70%);top:-240px;left:-160px}
+.hero::after{width:500px;height:500px;background:radial-gradient(circle,rgba(6,182,212,.22) 0%,rgba(6,182,212,0) 70%);bottom:-260px;right:-140px}
 [data-theme="dark"] .hero::before{opacity:.35}
 [data-theme="dark"] .hero::after{opacity:.28}
 .hero .wrap{position:relative;z-index:1}
@@ -223,7 +232,7 @@ header.site{
 .suggest .empty{padding:22px;text-align:center;color:var(--muted);font-size:.9rem}
 .popular-searches{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
 .popular-searches span{font-size:.82rem;color:var(--muted);font-weight:600}
-.chip{padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--border);font-size:.82rem;font-weight:600;color:var(--text-2);transition:.15s}
+.chip{padding:6px 14px;min-height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:var(--card);border:1px solid var(--border);font-size:.82rem;font-weight:600;color:var(--text-2);transition:.15s}
 .chip:hover,.chip.active{background:var(--grad);color:#fff;border-color:transparent;transform:translateY(-1px)}
 .hero-cta{margin-top:30px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:12px;font-weight:700;font-size:.94rem;transition:transform .15s,box-shadow .15s,background .15s;border:1px solid transparent}
@@ -234,7 +243,8 @@ header.site{
 .btn.mini{padding:6px 13px;border-radius:8px;font-size:.8rem;background:var(--bg-soft);border:1px solid var(--border);color:var(--text-2)}
 .btn.mini:hover{background:var(--primary);color:#fff;border-color:transparent}
 .btn:disabled{opacity:.6;cursor:not-allowed;transform:none !important}
-section.block{padding:46px 0}
+#homeTail{min-height:100vh}
+section.block{padding:46px 0;scroll-margin-top:calc(var(--header-h) + 12px)}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:26px;flex-wrap:wrap}
 .sec-head h1,.sec-head h2{font-size:clamp(1.35rem,3vw,1.75rem);font-weight:800;letter-spacing:-.025em}
 .sec-head p{color:var(--muted);font-size:.92rem;margin-top:4px}
@@ -250,16 +260,17 @@ section.block{padding:46px 0}
 .cat-info h3{font-size:1rem;font-weight:800;letter-spacing:-.01em}
 .cat-info p{font-size:.8rem;color:var(--muted);font-weight:600}
 .tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:14px}
-.tool-card-wrap{position:relative;display:flex}.tool-card{position:relative;flex:1;width:100%;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 18px 18px 16px;display:flex;gap:13px;align-items:flex-start;transition:transform .18s,box-shadow .18s,border-color .18s}
-.tool-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:rgba(99,102,241,.5)}
+.tool-card-wrap{position:relative;display:flex;align-items:stretch;background:var(--card);border:1px solid var(--border);border-radius:14px;transition:transform .18s,box-shadow .18s,border-color .18s}
+.tool-card-wrap:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:rgba(99,102,241,.5)}
+.tool-card{position:relative;flex:1;min-width:0;padding:18px 8px 18px 16px;display:flex;gap:13px;align-items:flex-start;border-radius:14px 0 0 14px}
 .tc-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:1.2rem;background:var(--grad-soft);flex-shrink:0}
 .tc-body{min-width:0;flex:1}
-.tc-body h3,.tc-body h4{font-size:.93rem;font-weight:800;letter-spacing:-.01em;margin-bottom:3px;padding-right:22px}
+.tc-body h3,.tc-body h4{font-size:.93rem;font-weight:800;letter-spacing:-.01em;margin-bottom:3px}
 .tc-body p{font-size:.78rem;color:var(--muted);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.fav-btn{position:absolute;top:12px;right:12px;z-index:2;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:.92rem;color:#64748b;transition:.15s;line-height:1}
+.fav-btn{position:relative;flex:0 0 40px;width:40px;height:40px;margin:8px 8px 0 0;border-radius:10px;display:grid;place-items:center;font-size:.95rem;color:var(--muted);transition:.15s;line-height:1}
 .fav-btn:hover{color:var(--warn);background:var(--bg-soft);transform:scale(1.12)}
 .fav-btn.on{color:var(--warn)}
-.fav-btn.big{position:static;width:46px;height:46px;font-size:1.35rem;border:1px solid var(--border);background:var(--card);border-radius:13px}
+.fav-btn.big{flex:0 0 46px;width:46px;height:46px;margin:0;font-size:1.35rem;border:1px solid var(--border);background:var(--card);border-radius:13px}
 .tool-guide{margin-top:28px;padding:24px 26px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card)}
 .tool-guide h2{font-size:1.14rem;margin:0 0 10px;color:var(--text)}
 .tool-guide h3{font-size:.96rem;margin:16px 0 8px;color:var(--text)}
@@ -343,8 +354,8 @@ section.block{padding:46px 0}
 .country-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow-sm);transition:.18s}
 .country-card:hover{border-color:var(--primary);transform:translateY(-2px);box-shadow:var(--shadow)}
 .country-card h3{font-size:.95rem;font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:8px}
-.country-links{display:flex;flex-wrap:wrap;gap:6px}
-.country-links a{font-size:.74rem;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--bg-soft);border:1px solid var(--border);color:var(--text-2);transition:.15s}
+.country-links{display:flex;flex-wrap:wrap;gap:8px}
+.country-links a{font-size:.74rem;font-weight:700;padding:5px 10px;min-height:28px;display:inline-flex;align-items:center;border-radius:999px;background:var(--bg-soft);border:1px solid var(--border);color:var(--text-2);transition:.15s}
 .country-links a:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
 .rate-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:.83rem}
 .rate-table th,.rate-table td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left}
@@ -370,7 +381,7 @@ section.block{padding:46px 0}
 .cp-stage canvas{display:block;max-width:100%;height:auto}
 .swatch{width:100%;height:64px;border-radius:11px;border:1px solid var(--border);margin-bottom:12px}
 .qr-wrap{display:inline-block;padding:14px;background:#fff;border-radius:14px;border:1px solid var(--border)}
-section.block{content-visibility:auto;contain-intrinsic-size:1px 520px}footer.site{margin-top:56px;border-top:1px solid var(--border);background:var(--card);content-visibility:auto;contain-intrinsic-size:1px 360px}
+footer.site{margin-top:56px;border-top:1px solid var(--border);background:var(--card);content-visibility:auto;contain-intrinsic-size:1px 420px}
 .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:34px;padding:46px 0 32px}
 .foot-brand p{color:var(--muted);font-size:.87rem;margin-top:12px;max-width:320px}
 .foot-col .foot-title,.foot-col h4{font-size:.85rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px;color:var(--text)}
@@ -418,6 +429,7 @@ section.block{content-visibility:auto;contain-intrinsic-size:1px 520px}footer.si
 .faq-item[open] summary::after{content:"−"}
 .faq-item p{padding:0 20px 18px;font-size:.88rem;color:var(--text-2);line-height:1.7}
 @media (max-width:1000px){
+  header.site{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card)}
   .nav-links{display:none}
   .burger{display:grid}
   .tool-layout{grid-template-columns:1fr}
@@ -454,8 +466,8 @@ section.block{content-visibility:auto;contain-intrinsic-size:1px 520px}footer.si
 
 <header class="site">
   <div class="nav">
-    <a class="logo" href="/" aria-label="ToolMasterVS home">
-      <span class="logo-mark">T</span>
+    <a class="logo" href="/">
+      <span class="logo-mark" aria-hidden="true">T</span>
       <span class="logo-text">ToolMaster<span>VS</span></span>
     </a>
     <nav class="nav-links" aria-label="Main navigation">
@@ -482,7 +494,7 @@ section.block{content-visibility:auto;contain-intrinsic-size:1px 520px}footer.si
   </div>
 </header>
 
-<main id="app"><section class="hero"><div class="wrap"><div class="pill">🚀 <b>1043 Tools</b> · 100% Free · No API · No Sign-up</div><h1>1043+ Free Online Tools<br><span class="grad-text">for Everyone</span></h1><p class="sub">AI Humanizer, Background Remover, PDF Compressor, Resume Builder, Invoice Generator, AI Email Writer, Target KB Image Compressor, Currency &amp; Tax Calculators, Meesho Seller &amp; Dev tools — 100% private in your browser.</p><div class="hero-search"><input type="text" id="heroSearch" placeholder="Search 1043 tools… (e.g. AI humanizer, background remover, PDF, resume, invoice, currency)" autocomplete="off" aria-label="Search tools"><button type="button" id="heroSearchBtn">Search</button><div class="suggest hidden" id="heroSuggest"></div></div><div class="hero-cta"><a class="btn primary" href="?view=tools">Explore Tools →</a><a class="btn ghost" href="?view=popular" data-section="popular">🔥 Popular Tools</a></div></div></section><section class="block"><div class="wrap"><div class="geo-summary"><h2>ToolMasterVS at a Glance</h2><p><strong>ToolMasterVS</strong> (www.toolmastervs.co.in) is a free, privacy-first browser toolkit offering <strong>1,043 verified, zero-duplicate online utilities</strong> across 20 categories for India, USA, UK, Australia, Canada, Switzerland, Norway, and global users.</p><dl class="geo-facts"><div><dt>Verified Tools</dt><dd>1,043 Unique Utilities</dd></div><div><dt>Pricing</dt><dd>100% Free Forever</dd></div><div><dt>Privacy Model</dt><dd>Client-Side · Zero Uploads</dd></div><div><dt>Registration</dt><dd>No Sign-Up or API Key</dd></div></dl></div></div></section></main>
+<main id="app"><section class="hero" data-ssr-hero="1"><div class="wrap"><div class="pill">🚀 <b>1043 Tools</b> · 100% Free · No API · No Sign-up</div><h1>1043+ Free Online Tools<br><span class="grad-text">for Everyone</span></h1><p class="sub">AI Humanizer, Background Remover, PDF Compressor, Resume Builder, Invoice Generator, AI Email Writer, Target KB Image Compressor, Currency &amp; Tax Calculators, Meesho Seller &amp; Dev tools — 100% private in your browser.</p><form class="hero-search" id="heroSearchForm" role="search" action="/" method="get" toolname="search_toolmastervs_tools" tooldescription="Search across 1043 free online AI, PDF, Image, Tax, SEO, and Developer tools on ToolMasterVS." toolautosubmit><input type="text" id="heroSearch" name="q" placeholder="Search 1043 tools… (e.g. AI humanizer, background remover, PDF, resume, invoice, currency)" autocomplete="off" aria-label="Search tools" toolparamdescription="Search keyword or task name such as pdf compressor, ai humanizer, gst calculator, or json formatter"><button type="submit" id="heroSearchBtn">Search</button><div class="suggest hidden" id="heroSuggest"></div></form><div class="popular-searches"><span>Trending:</span><button class="chip" data-search="ai humanizer">ai humanizer</button><button class="chip" data-search="background remover">background remover</button><button class="chip" data-search="pdf compressor">pdf compressor</button><button class="chip" data-search="resume builder">resume builder</button><button class="chip" data-search="invoice generator">invoice generator</button><button class="chip" data-search="ai email">ai email</button><button class="chip" data-search="currency converter">currency converter</button><button class="chip" data-search="compress image 100kb">compress image 100kb</button><button class="chip" data-search="meesho seller">meesho seller</button><button class="chip" data-search="vat calculator">vat calculator</button></div><div class="hero-cta"><a class="btn primary" href="?view=tools">Explore Tools →</a><a class="btn ghost" href="?view=popular" data-section="popular">🔥 Popular Tools</a></div></div></section><div id="homeTail"></div></main>
 
 <noscript>
   <div style="max-width:900px;margin:40px auto;padding:20px;font-family:sans-serif;line-height:1.6">
@@ -523,7 +535,7 @@ section.block{content-visibility:auto;contain-intrinsic-size:1px 520px}footer.si
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <a class="logo" href="/"><span class="logo-mark">T</span><span class="logo-text">ToolMaster<span>VS</span></span></a>
+        <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">T</span><span class="logo-text">ToolMaster<span>VS</span></span></a>
         <p>ToolMasterVS is a free, privacy-first platform offering 1,000+ browser-based tools across 20 categories — including AI writing assistants, PDF &amp; image converters, finance, tax &amp; GST calculators, SEO &amp; developer utilities. 100% local execution with zero server uploads.</p>
       </div>
       <div class="foot-col">
@@ -589,8 +601,8 @@ section.block{content-visibility:auto;contain-intrinsic-size:1px 520px}footer.si
     s.onerror = onFail || function () {};
     document.body.appendChild(s);
   }
-  loadCore('./app-core.js?v=20261213c', function () {
-    loadCore('./public/app-core.js?v=20261213c');
+  loadCore('./app-core.js?v=20261218p', function () {
+    loadCore('./public/app-core.js?v=20261218p');
   });
 })();
 </script>
