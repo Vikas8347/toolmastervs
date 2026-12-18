@@ -1,0 +1,48 @@
+{
+  "$schema": "https://agenticresourcediscovery.org/schemas/ard-manifest.json",
+  "@context": "https://schema.org",
+  "specVersion": "0.91",
+  "host": {
+    "displayName": "ToolMasterVS",
+    "identifier": "www.toolmastervs.co.in"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:toolmastervs.co.in:webmcp:toolkit",
+      "displayName": "ToolMasterVS Browser Toolkit (WebMCP)",
+      "type": "application/agent-skills+json",
+      "description": "1,043 free, 100% client-side browser utilities across 20 categories including AI writing, PDF compression, image editing, GST/VAT/income tax calculators, SEO generators, and developer tools exposed via WebMCP.",
+      "url": "https://www.toolmastervs.co.in/.well-known/webmcp-tools.json",
+      "representativeQueries": [
+        "Search free online PDF, image, AI, tax, and developer tools on ToolMasterVS",
+        "Compress an image under 100KB or compress a PDF locally without uploading",
+        "Calculate India GST, UK VAT, or multi-currency exchange rates in the browser",
+        "Format JSON, generate QR codes, or humanize AI text for free"
+      ]
+    },
+    {
+      "identifier": "urn:air:toolmastervs.co.in:docs:llms-index",
+      "displayName": "ToolMasterVS LLMs Summary Index",
+      "type": "text/markdown",
+      "description": "Concise llmstxt.org summary of ToolMasterVS covering platform privacy guarantees, regional coverage, all 20 category hubs, and top flagship online tools.",
+      "url": "https://www.toolmastervs.co.in/llms.txt",
+      "representativeQueries": [
+        "What free online tools are available on ToolMasterVS?",
+        "List all 20 tool categories on toolmastervs.co.in",
+        "Does ToolMasterVS upload user files to a server?"
+      ]
+    },
+    {
+      "identifier": "urn:air:toolmastervs.co.in:docs:llms-full-catalog",
+      "displayName": "ToolMasterVS Complete 1,043-Tool Directory",
+      "type": "text/markdown",
+      "description": "Exhaustive machine-readable directory of all 1,043 verified, zero-duplicate browser-based tools on ToolMasterVS with canonical URLs and descriptions.",
+      "url": "https://www.toolmastervs.co.in/llms-full.txt",
+      "representativeQueries": [
+        "Find the exact ToolMasterVS URL for Meesho seller profit calculator",
+        "List all PDF and document tools on ToolMasterVS",
+        "Find free online SEO, schema, and meta tag tools on ToolMasterVS"
+      ]
+    }
+  ]
+}
